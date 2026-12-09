@@ -1,0 +1,9 @@
+{   
+    "makefile.launchConfigurations": [
+        {
+            "cwd": "/home/e20260005120/Bureau/Cours/Modelisation/tp_simplification",
+            "binaryPath": "/home/e20260005120/Bureau/Cours/Modelisation/tp_simplification/build/tp",
+            "binaryArgs": []
+        }],
+    "makefile.makefilePath": "/home/e20260005120/Bureau/Cours/Modelisation/tp_simplification/build/Makefile"
+}
