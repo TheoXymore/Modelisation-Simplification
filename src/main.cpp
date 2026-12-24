@@ -8,10 +8,11 @@
 #include "polyscope/polyscope.h"
 #include "polyscope/surface_mesh.h"
 #include "obj_reader.h"
+#include <iostream>
 #include <unordered_map>
 #include <vector>
 
-const int R = 10;
+const int R = 64;
 
 void callback() {
 
@@ -171,7 +172,16 @@ int main(int argc, char **argv) {
     auto mesh2 = polyscope::registerSurfaceMesh("mesh simplifié", simplifiedPoints, simplifiedFaces);
     mesh2->resetTransform();
 
+    int sommetInit = mesh->nVertices();
+    int sommetFin = mesh2->nVertices();
+    int facesInit = mesh->nFaces();
+    int facesFin = mesh2->nFaces();
 
+    std::cout<<"Résolution : " << R << std::endl;
+    std::cout<<"Sommets Initiaux : "<< sommetInit<< " ; Sommets finaux : " << sommetFin << std::endl;
+    std::cout<<"Faces Initiales : "<< facesInit<< " ; Faces finales : " << facesFin << std::endl;
+    std::cout<<"Taux de réduction sommets: "<< 1-(float(sommetFin)/sommetInit)<<std::endl;
+    std::cout<<"Taux de réduction faces "<< 1-(float(facesFin)/facesInit)<<std::endl;
 
     // Show the gui
     polyscope::show();
