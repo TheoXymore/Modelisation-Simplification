@@ -11,8 +11,9 @@
 #include <iostream>
 #include <unordered_map>
 #include <vector>
+#include <fstream>
 
-const int R = 64;
+const int R = 8;
 
 void callback() {
 
@@ -69,7 +70,7 @@ int main(int argc, char **argv) {
     std::vector<int> vertexCluster;
     std::unordered_map<glm::ivec3, int> vertexMap;
 
-    readOBJ("../data/mesh/bunny.obj", vertices, faces);
+    readOBJ("../data/mesh/horse.obj", vertices, faces);
     auto mesh = polyscope::registerSurfaceMesh("input mesh", vertices, faces);
     mesh->resetTransform();
     printf("Nombre de sommets du maillage chargé : %zu\n",vertices.size());
@@ -182,6 +183,10 @@ int main(int argc, char **argv) {
     std::cout<<"Faces Initiales : "<< facesInit<< " ; Faces finales : " << facesFin << std::endl;
     std::cout<<"Taux de réduction sommets: "<< 1-(float(sommetFin)/sommetInit)<<std::endl;
     std::cout<<"Taux de réduction faces "<< 1-(float(facesFin)/facesInit)<<std::endl;
+
+    std::ofstream out("simplifie_R" + std::to_string(R) + ".obj");
+    for (const auto &p : simplifiedPoints) out << "v " << p.x << ' ' << p.y << ' ' << p.z << '\n';
+    for (const auto &f : simplifiedFaces) out << "f " << f[0]+1 << ' ' << f[1]+1 << ' ' << f[2]+1 << '\n';
 
     // Show the gui
     polyscope::show();
